@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none">
+  <defs>
+    <linearGradient id="logo-drop" x1="8" y1="4" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2574FF"/>
+      <stop offset="55%" stop-color="#145BE8"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+    <linearGradient id="logo-wave" x1="16" y1="28" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2, 2)">
+    <path d="M26 2.5C26 2.5 8.5 20.2 8.5 32.2C8.5 41.9 16.3 49.5 26 49.5C35.7 49.5 43.5 41.9 43.5 32.2C43.5 20.2 26 2.5 26 2.5Z" fill="url(#logo-drop)"/>
+    <path d="M26 12.8L29.6 23H22.4L26 12.8Z" fill="#FFFFFF"/>
+    <rect x="24.5" y="22.2" width="3" height="7" rx="1.5" fill="#FFFFFF"/>
+    <path d="M15.4 33C18.8 29.2 22.3 29.2 26 33C29.7 36.8 33.2 36.8 36.6 33" stroke="url(#logo-wave)" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M18 39.2C20.8 36.6 23.3 36.6 26 39.2C28.7 41.8 31.2 41.8 34 39.2" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="58" y="31" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.6" fill="#12151C">Smartbuild</text>
+  <text x="174" y="31" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.6" fill="#145BE8">Aqua.</text>
+  <text x="59" y="45" font-family="'DM Sans', -apple-system, sans-serif" font-weight="600" font-size="9.5" letter-spacing="2.4" fill="#64748B">BOREHOLE &amp; WATER ENGINEERING</text>
+</svg>
