@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import { Logo } from './Logo';
 
-export type ActivePage = 'home' | 'shop' | 'admin';
+export type ActivePage = 'home' | 'shop' | 'admin' | 'terms' | 'privacy';
 
 interface NavbarProps {
   activePage: ActivePage;

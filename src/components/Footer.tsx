@@ -130,7 +130,23 @@ export const Footer: React.FC<FooterProps> = ({
             &copy; {new Date().getFullYear()} Smartbuild Aqua Services Ltd.{' '}
             {siteSettings.headBranch}, Kenya.
           </p>
-          <p className="font-mono text-xs">ALL PRICING IN KES</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => onNavigate('terms')}
+              className="hover:text-white transition cursor-pointer"
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="hover:text-white transition cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <span className="font-mono text-xs">ALL PRICING IN KES</span>
+          </div>
         </div>
       </div>
     </footer>
