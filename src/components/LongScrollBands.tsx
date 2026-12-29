@@ -5,16 +5,19 @@ import {
   KENYA_STATS,
   TESTIMONIALS,
   FAQS,
+  SiteSettings,
 } from '../data/siteData';
 import { WaveDivider } from './WaveDivider';
 
 interface LongScrollBandsProps {
+  siteSettings: SiteSettings;
   onOpenQuote: (defaultService?: string) => void;
   onPlayVideo: (src: string, title: string, poster: string) => void;
   onOpenShop: () => void;
 }
 
 export const LongScrollBands: React.FC<LongScrollBandsProps> = ({
+  siteSettings,
   onOpenQuote,
   onPlayVideo,
   onOpenShop,
@@ -232,9 +235,9 @@ export const LongScrollBands: React.FC<LongScrollBandsProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
             <div className="lg:col-span-5">
               <h2 className="font-display font-bold text-[30px] sm:text-[36px] leading-[1.15] tracking-[-0.025em] text-[#0F172A]">
-                Talk To Our Nairobi
+                Talk To Our {siteSettings.headBranch}
                 <br />
-                Engineering Desk
+                Head Office Desk
               </h2>
               <p className="mt-4 text-[15.5px] leading-[1.7] text-slate-600">
                 Need a site survey, borehole quotation in KES, or everyday
@@ -242,19 +245,28 @@ export const LongScrollBands: React.FC<LongScrollBandsProps> = ({
               </p>
 
               <div className="mt-8 space-y-4 text-[15px] text-[#0F172A]">
-                <div className="flex items-center gap-3">
+                <a
+                  href={`tel:${siteSettings.contactPhone}`}
+                  className="flex items-center gap-3 hover:text-[#145BE8] transition-colors"
+                >
                   <Phone className="w-4 h-4 text-[#145BE8] flex-shrink-0" />
                   <span className="font-mono font-semibold tabular-nums">
-                    +254 712 345 678
+                    {siteSettings.contactPhone}
                   </span>
-                </div>
-                <div className="flex items-center gap-3">
+                </a>
+                <a
+                  href={`mailto:${siteSettings.notificationEmail}`}
+                  className="flex items-center gap-3 hover:text-[#145BE8] transition-colors"
+                >
                   <Mail className="w-4 h-4 text-[#145BE8] flex-shrink-0" />
-                  <span>info@smartbuildaqua.co.ke</span>
-                </div>
+                  <span>{siteSettings.notificationEmail}</span>
+                </a>
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#145BE8] flex-shrink-0 mt-1" />
-                  <span>Enterprise Road, Industrial Area, Nairobi</span>
+                  <span>
+                    {siteSettings.headBranch} Head Branch — Countrywide Borehole
+                    &amp; Plumbing Operations
+                  </span>
                 </div>
               </div>
 

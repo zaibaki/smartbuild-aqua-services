@@ -76,9 +76,20 @@ export interface DbQuoteRequest {
   id: string;
   service: string;
   customer_name: string;
+  customer_email: string;
   customer_phone: string;
   county: string;
   area: string;
+  email_status: string;
+  notified_email: string;
   status: QuoteStatus;
   created_at: string;
+}
+
+export interface DbSiteSettings {
+  id: string;
+  notification_email: string;
+  contact_phone: string;
+  head_branch: string;
+  updated_at: string;
 }

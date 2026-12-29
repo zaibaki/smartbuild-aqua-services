@@ -2,13 +2,19 @@ import React from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { Logo } from './Logo';
 import { ActivePage } from './Navbar';
+import { SiteSettings } from '../data/siteData';
 
 interface FooterProps {
+  siteSettings: SiteSettings;
   onNavigate: (page: ActivePage, sectionId?: string) => void;
   onOpenQuote: (defaultService?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
+export const Footer: React.FC<FooterProps> = ({
+  siteSettings,
+  onNavigate,
+  onOpenQuote,
+}) => {
   return (
     <footer className="bg-[#145BE8] text-white">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-10">
@@ -87,22 +93,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
 
           <div className="lg:col-span-4">
             <h3 className="font-display font-bold text-[15px] text-white mb-4">
-              Nairobi Yard &amp; Desk
+              {siteSettings.headBranch} Head Branch
             </h3>
             <ul className="space-y-3 text-[14px] text-blue-100/90">
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-sky-200 flex-shrink-0" />
-                <span>info@smartbuildaqua.co.ke</span>
+                <a
+                  href={`mailto:${siteSettings.notificationEmail}`}
+                  className="hover:text-white transition"
+                >
+                  {siteSettings.notificationEmail}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-sky-200 flex-shrink-0" />
-                <span className="font-mono text-[13px] tabular-nums">
-                  +254 712 345 678
-                </span>
+                <a
+                  href={`tel:${siteSettings.contactPhone}`}
+                  className="font-mono text-[13px] tabular-nums hover:text-white transition"
+                >
+                  {siteSettings.contactPhone}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-sky-200 flex-shrink-0 mt-0.5" />
-                <span>Enterprise Road, Industrial Area, Nairobi, Kenya</span>
+                <span>
+                  {siteSettings.headBranch} Head Office &amp; Countrywide Rig
+                  Dispatch, Kenya
+                </span>
               </li>
             </ul>
           </div>
@@ -110,8 +127,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-blue-100/80">
           <p>
-            &copy; {new Date().getFullYear()} Smartbuild Aqua Services Ltd.
-            Nairobi, Kenya.
+            &copy; {new Date().getFullYear()} Smartbuild Aqua Services Ltd.{' '}
+            {siteSettings.headBranch}, Kenya.
           </p>
           <p className="font-mono text-xs">ALL PRICING IN KES</p>
         </div>

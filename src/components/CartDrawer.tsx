@@ -226,7 +226,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       type="tel"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      placeholder="+254 712 345 678"
+                      placeholder="0723322280"
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none text-sm"
                     />
                   </div>

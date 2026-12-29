@@ -1,27 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, Loader2 } from 'lucide-react';
-import { KENYAN_COUNTIES } from '../data/siteData';
+import { KENYAN_COUNTIES, SiteSettings } from '../data/siteData';
 import { submitQuoteRequest } from '../services/shopService';
 
 interface QuoteModalProps {
   open: boolean;
+  siteSettings: SiteSettings;
   defaultService?: string;
   onClose: () => void;
 }
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({
   open,
+  siteSettings,
   defaultService = 'Hydrogeological Site Analysis',
   onClose,
 }) => {
   const [service, setService] = useState(defaultService);
-  const [county, setCounty] = useState(KENYAN_COUNTIES[1]);
+  const [county, setCounty] = useState(KENYAN_COUNTIES[0]);
   const [town, setTown] = useState('');
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedInfo, setSubmittedInfo] = useState<{
+    notifiedEmail: string;
+  } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -33,14 +38,15 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     setErrorMsg(null);
     setSubmitting(true);
     try {
-      await submitQuoteRequest({
+      const res = await submitQuoteRequest({
         service,
         customerName: name,
+        customerEmail: email,
         customerPhone: phone,
         county,
         area: town,
       });
-      setSubmitted(true);
+      setSubmittedInfo({ notifiedEmail: res.notifiedEmail });
     } catch (err) {
       setErrorMsg(
         err instanceof Error ? err.message : 'Unable to log request right now.'
@@ -51,7 +57,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   };
 
   const handleClose = () => {
-    setSubmitted(false);
+    setSubmittedInfo(null);
     setErrorMsg(null);
     onClose();
   };
@@ -82,20 +88,22 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <X className="w-4 h-4" />
             </button>
 
-            {submitted ? (
+            {submittedInfo ? (
               <div className="text-center py-6">
                 <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-display font-bold text-2xl text-[#0F172A]">
-                  Quotation Request Logged
+                  Quote Request Sent
                 </h3>
                 <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">
-                  Asante, <strong>{name}</strong>. Our Nairobi field engineer
-                  will prepare your KES estimate for{' '}
+                  Asante, <strong>{name}</strong>. Your request for{' '}
                   <strong className="text-[#145BE8]">{service}</strong> in{' '}
-                  <strong>{town || county}</strong> and reach out on{' '}
-                  <strong>{phone}</strong>.
+                  <strong>{town || county}</strong> has been logged and
+                  dispatched to <strong>{email}</strong> and our{' '}
+                  {siteSettings.headBranch} desk (
+                  <strong>{submittedInfo.notifiedEmail}</strong>). We will reach
+                  you on <strong>{phone}</strong>.
                 </p>
                 <button
                   type="button"
@@ -111,7 +119,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   Request Project Quote (KES)
                 </h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Tell us your county and scope for a clear KES quotation.
+                  Head Office: {siteSettings.headBranch} •{' '}
+                  {siteSettings.contactPhone}
                 </p>
 
                 {errorMsg && (
@@ -161,10 +170,24 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+254 712 345 678"
+                        placeholder="0723322280"
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none text-sm"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
+                      Your Email Address
+                    </label>
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none text-sm"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -193,7 +216,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                         type="text"
                         value={town}
                         onChange={(e) => setTown(e.target.value)}
-                        placeholder="e.g. Ruiru, Kitengela"
+                        placeholder="e.g. Milimani, Naivasha"
                         className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none text-sm"
                       />
                     </div>

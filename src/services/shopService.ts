@@ -3,11 +3,13 @@ import {
   DbProduct,
   DbOrder,
   DbQuoteRequest,
+  DbSiteSettings,
   OrderStatus,
   QuoteStatus,
   ProductSpec,
 } from '../lib/supabase';
 import { ProductItem, FALLBACK_SHOP_PRODUCTS } from '../data/shopData';
+import { DEFAULT_SITE_SETTINGS, SiteSettings } from '../data/siteData';
 import { compressProductImage, CompressedImageResult } from '../utils/imageCompressor';
 import {
   readCachedProducts,
@@ -110,21 +112,102 @@ export async function placeShopOrder(
   return data as PlaceOrderResult;
 }
 
+export interface SubmitQuoteResult {
+  notifiedEmail: string;
+  emailStatus: string;
+}
+
 export async function submitQuoteRequest(payload: {
   service: string;
   customerName: string;
+  customerEmail: string;
   customerPhone: string;
   county: string;
   area: string;
-}): Promise<void> {
+}): Promise<SubmitQuoteResult> {
+  const quoteId = crypto.randomUUID();
+
   const { error } = await supabase.from('quote_requests').insert({
+    id: quoteId,
     service: payload.service,
     customer_name: payload.customerName,
+    customer_email: payload.customerEmail.trim(),
     customer_phone: payload.customerPhone,
     county: payload.county,
     area: payload.area,
   });
   if (error) throw new Error(error.message);
+
+  // Trigger Edge Function to dispatch emails to customer & configured admin email
+  try {
+    const { data: fnData } = await supabase.functions.invoke(
+      'dispatch-quote-email',
+      {
+        body: {
+          quoteId,
+          service: payload.service,
+          customerName: payload.customerName,
+          customerEmail: payload.customerEmail.trim(),
+          customerPhone: payload.customerPhone,
+          county: payload.county,
+          area: payload.area,
+        },
+      }
+    );
+    return {
+      notifiedEmail:
+        fnData?.notifiedEmail || DEFAULT_SITE_SETTINGS.notificationEmail,
+      emailStatus: fnData?.emailStatus || 'logged',
+    };
+  } catch {
+    return {
+      notifiedEmail: DEFAULT_SITE_SETTINGS.notificationEmail,
+      emailStatus: 'logged',
+    };
+  }
+}
+
+export async function fetchSiteSettings(): Promise<SiteSettings> {
+  const { data, error } = await supabase
+    .from('site_settings')
+    .select('notification_email, contact_phone, head_branch')
+    .eq('id', 'default')
+    .maybeSingle();
+
+  if (error || !data) return DEFAULT_SITE_SETTINGS;
+  const row = data as Pick<
+    DbSiteSettings,
+    'notification_email' | 'contact_phone' | 'head_branch'
+  >;
+  return {
+    notificationEmail:
+      row.notification_email || DEFAULT_SITE_SETTINGS.notificationEmail,
+    contactPhone: row.contact_phone || DEFAULT_SITE_SETTINGS.contactPhone,
+    headBranch: row.head_branch || DEFAULT_SITE_SETTINGS.headBranch,
+  };
+}
+
+export async function updateSiteSettings(
+  settings: SiteSettings
+): Promise<SiteSettings> {
+  const { data, error } = await supabase
+    .from('site_settings')
+    .upsert({
+      id: 'default',
+      notification_email: settings.notificationEmail.trim(),
+      contact_phone: settings.contactPhone.trim(),
+      head_branch: settings.headBranch.trim(),
+      updated_at: new Date().toISOString(),
+    })
+    .select('notification_email, contact_phone, head_branch')
+    .single();
+
+  if (error) throw new Error(error.message);
+  return {
+    notificationEmail: data.notification_email,
+    contactPhone: data.contact_phone,
+    headBranch: data.head_branch,
+  };
 }
 
 /* ==================== ADMIN AUTH & CRUD ==================== */

@@ -11,6 +11,7 @@ import {
   Package,
   ShoppingBag,
   FileText,
+  Settings,
   X,
   Loader2,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ import {
   ProductSpec,
 } from '../lib/supabase';
 import { ProductItem } from '../data/shopData';
+import { DEFAULT_SITE_SETTINGS, SiteSettings } from '../data/siteData';
 import {
   checkIsAdmin,
   signInAdmin,
@@ -38,6 +40,8 @@ import {
   updateOrderStatus,
   fetchQuoteRequests,
   updateQuoteStatus,
+  fetchSiteSettings,
+  updateSiteSettings,
 } from '../services/shopService';
 import { formatBytes, CompressedImageResult } from '../utils/imageCompressor';
 import { CachedImage } from './CachedImage';
@@ -45,9 +49,10 @@ import { CachedImage } from './CachedImage';
 interface AdminViewProps {
   onBackShop: () => void;
   onCatalogUpdated: () => void;
+  onSettingsUpdated: (settings: SiteSettings) => void;
 }
 
-type AdminTab = 'products' | 'orders' | 'quotes';
+type AdminTab = 'products' | 'orders' | 'quotes' | 'settings';
 
 const EMPTY_FORM = {
   sku: '',
@@ -69,6 +74,7 @@ const EMPTY_FORM = {
 export const AdminView: React.FC<AdminViewProps> = ({
   onBackShop,
   onCatalogUpdated,
+  onSettingsUpdated,
 }) => {
   const [authChecking, setAuthChecking] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -87,6 +93,9 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [orders, setOrders] = useState<DbOrder[]>([]);
   const [quotes, setQuotes] = useState<DbQuoteRequest[]>([]);
+  const [settingsForm, setSettingsForm] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [settingsSavedMsg, setSettingsSavedMsg] = useState<string | null>(null);
   const [loadingData, setLoadingData] = useState(false);
 
   // Product editor modal
@@ -102,16 +111,34 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const loadDashboard = async () => {
     setLoadingData(true);
     try {
-      const [prods, ords, qts] = await Promise.all([
+      const [prods, ords, qts, cfg] = await Promise.all([
         fetchAdminProducts(),
         fetchOrders(),
         fetchQuoteRequests(),
+        fetchSiteSettings(),
       ]);
       setProducts(prods);
       setOrders(ords);
       setQuotes(qts);
+      setSettingsForm(cfg);
     } finally {
       setLoadingData(false);
+    }
+  };
+
+  const handleSaveSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingSettings(true);
+    setSettingsSavedMsg(null);
+    try {
+      const saved = await updateSiteSettings(settingsForm);
+      setSettingsForm(saved);
+      onSettingsUpdated(saved);
+      setSettingsSavedMsg(
+        `Saved! Quote alerts and site contacts now route to ${saved.notificationEmail} (${saved.headBranch} Branch • ${saved.contactPhone}).`
+      );
+    } finally {
+      setSavingSettings(false);
     }
   };
 
@@ -586,6 +613,18 @@ export const AdminView: React.FC<AdminViewProps> = ({
             <FileText className="w-4 h-4" />
             Survey &amp; Quote Leads ({quotes.length})
           </button>
+          <button
+            type="button"
+            onClick={() => setTab('settings')}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer transition-colors ${
+              tab === 'settings'
+                ? 'bg-[#0F172A] text-white'
+                : 'bg-white border border-slate-200 text-slate-600 hover:text-[#145BE8]'
+            }`}
+          >
+            <Settings className="w-4 h-4" />
+            Branch &amp; Email Settings
+          </button>
         </div>
 
         {loadingData ? (
@@ -736,7 +775,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
               ))
             )}
           </div>
-        ) : (
+        ) : tab === 'quotes' ? (
           /* SURVEY & QUOTE LEADS */
           <div className="space-y-4">
             {quotes.length === 0 ? (
@@ -750,14 +789,26 @@ export const AdminView: React.FC<AdminViewProps> = ({
                   className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div>
-                    <p className="font-mono text-xs font-semibold text-[#145BE8] uppercase">
-                      {q.service}
-                    </p>
-                    <h4 className="font-display font-bold text-base text-[#0F172A] mt-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-mono text-xs font-semibold text-[#145BE8] uppercase">
+                        {q.service}
+                      </p>
+                      <span className="px-2 py-0.5 rounded-full bg-slate-100 font-mono text-[10px] text-slate-600">
+                        Email: {q.email_status || 'logged'}
+                        {q.notified_email ? ` → ${q.notified_email}` : ''}
+                      </span>
+                    </div>
+                    <h4 className="font-display font-bold text-base text-[#0F172A] mt-1">
                       {q.customer_name} •{' '}
                       <span className="font-mono text-sm font-normal text-slate-600">
                         {q.customer_phone}
                       </span>
+                      {q.customer_email && (
+                        <span className="text-sm font-normal text-slate-500">
+                          {' '}
+                          • {q.customer_email}
+                        </span>
+                      )}
                     </h4>
                     <p className="text-xs text-slate-500 mt-1">
                       {q.county} ({q.area}) •{' '}
@@ -783,6 +834,89 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 </div>
               ))
             )}
+          </div>
+        ) : (
+          /* SITE & EMAIL NOTIFICATION SETTINGS */
+          <div className="max-w-2xl bg-white rounded-3xl border border-slate-200 p-7 sm:p-8">
+            <h2 className="font-display font-bold text-xl text-[#0F172A]">
+              Branch Contact &amp; Quote Email Dispatch
+            </h2>
+            <p className="text-sm text-slate-600 mt-1">
+              Configure the live phone number, head branch, and destination
+              email used on the landing page and for automatic quote alerts.
+            </p>
+
+            {settingsSavedMsg && (
+              <div className="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
+                {settingsSavedMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleSaveSettings} className="mt-6 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
+                  Admin Notification &amp; Landing Page Email
+                </label>
+                <input
+                  required
+                  type="email"
+                  value={settingsForm.notificationEmail}
+                  onChange={(e) =>
+                    setSettingsForm({
+                      ...settingsForm,
+                      notificationEmail: e.target.value,
+                    })
+                  }
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none text-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
+                    Contact Phone Number
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={settingsForm.contactPhone}
+                    onChange={(e) =>
+                      setSettingsForm({
+                        ...settingsForm,
+                        contactPhone: e.target.value,
+                      })
+                    }
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none font-mono text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
+                    Head Branch City
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={settingsForm.headBranch}
+                    onChange={(e) =>
+                      setSettingsForm({
+                        ...settingsForm,
+                        headBranch: e.target.value,
+                      })
+                    }
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#145BE8] outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={savingSettings}
+                className="px-7 py-3 rounded-full bg-[#145BE8] hover:bg-[#0F172A] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {savingSettings && <Loader2 className="w-4 h-4 animate-spin" />}
+                Save Settings
+              </button>
+            </form>
           </div>
         )}
       </div>

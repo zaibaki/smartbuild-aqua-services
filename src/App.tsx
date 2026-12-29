@@ -11,7 +11,11 @@ import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { QuoteModal, VideoLightbox } from './components/Modals';
 import { FALLBACK_SHOP_PRODUCTS, ProductItem } from './data/shopData';
-import { fetchStorefrontProducts } from './services/shopService';
+import { DEFAULT_SITE_SETTINGS, SiteSettings } from './data/siteData';
+import {
+  fetchSiteSettings,
+  fetchStorefrontProducts,
+} from './services/shopService';
 import { readCachedProducts, warmImageCache } from './utils/shopCache';
 
 const CART_STORAGE_KEY = 'smartbuild_aqua_ke_cart_v1';
@@ -25,6 +29,9 @@ function resolvePageFromUrl(): ActivePage {
 
 export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>(resolvePageFromUrl);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(
+    DEFAULT_SITE_SETTINGS
+  );
 
   const [products, setProducts] = useState<ProductItem[]>(() => {
     const cached = readCachedProducts();
@@ -57,8 +64,12 @@ export default function App() {
   const syncProducts = useCallback(async () => {
     setLoadingProducts(true);
     try {
-      const live = await fetchStorefrontProducts();
-      setProducts(live);
+      const [liveProducts, liveSettings] = await Promise.all([
+        fetchStorefrontProducts(),
+        fetchSiteSettings(),
+      ]);
+      setProducts(liveProducts);
+      setSiteSettings(liveSettings);
     } finally {
       setLoadingProducts(false);
     }
@@ -103,7 +114,11 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    window.history.pushState(null, '', sectionId && sectionId !== 'home' ? `/#${sectionId}` : '/');
+    window.history.pushState(
+      null,
+      '',
+      sectionId && sectionId !== 'home' ? `/#${sectionId}` : '/'
+    );
     if (sectionId) {
       window.setTimeout(() => {
         const el = document.getElementById(sectionId);
@@ -172,9 +187,11 @@ export default function App() {
           <AdminView
             onBackShop={() => handleNavigate('shop')}
             onCatalogUpdated={() => void syncProducts()}
+            onSettingsUpdated={(saved) => setSiteSettings(saved)}
           />
         ) : activePage === 'shop' ? (
           <ShopView
+            siteSettings={siteSettings}
             products={products}
             loading={loadingProducts}
             onRefresh={() => void syncProducts()}
@@ -195,6 +212,7 @@ export default function App() {
               }
             />
             <LongScrollBands
+              siteSettings={siteSettings}
               onOpenQuote={(service) => setQuoteModal({ open: true, service })}
               onPlayVideo={(src, title, poster) =>
                 setActiveVideo({ src, title, poster })
@@ -206,6 +224,7 @@ export default function App() {
       </main>
 
       <Footer
+        siteSettings={siteSettings}
         onNavigate={handleNavigate}
         onOpenQuote={(service) => setQuoteModal({ open: true, service })}
       />
@@ -222,6 +241,7 @@ export default function App() {
 
       <QuoteModal
         open={quoteModal.open}
+        siteSettings={siteSettings}
         defaultService={quoteModal.service}
         onClose={() => setQuoteModal({ open: false })}
       />

@@ -152,12 +152,24 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
+export interface SiteSettings {
+  notificationEmail: string;
+  contactPhone: string;
+  headBranch: string;
+}
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  notificationEmail: 'trizahmbuti@gmail.com',
+  contactPhone: '0723322280',
+  headBranch: 'Nakuru',
+};
+
 export const KENYAN_COUNTIES = [
+  'Nakuru & Naivasha',
   'Nairobi County',
   'Kiambu (Ruiru / Kikuyu / Thika)',
   'Kajiado (Kitengela / Ongata Rongai)',
   'Machakos (Syokimau / Athi River)',
-  'Nakuru & Naivasha',
   'Laikipia (Nanyuki)',
   'Uasin Gishu (Eldoret)',
   'Mombasa & Kilifi',

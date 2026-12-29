@@ -10,9 +10,11 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { ProductItem } from '../data/shopData';
+import { SiteSettings } from '../data/siteData';
 import { CachedImage } from './CachedImage';
 
 interface ShopViewProps {
+  siteSettings: SiteSettings;
   products: ProductItem[];
   loading: boolean;
   onRefresh: () => void;
@@ -23,6 +25,7 @@ interface ShopViewProps {
 }
 
 export const ShopView: React.FC<ShopViewProps> = ({
+  siteSettings,
   products,
   loading,
   onRefresh,
@@ -82,8 +85,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
               Plumbing &amp; Borehole Shop
             </h1>
             <p className="mt-2.5 text-[16px] text-slate-600 max-w-xl">
-              Everyday plumbing &amp; borehole hardware stocked at Enterprise Road,
-              Nairobi. Prices in Kenyan Shillings (KES).
+              Everyday plumbing &amp; borehole hardware dispatched from our{' '}
+              {siteSettings.headBranch} Head Branch nationwide. Prices in
+              Kenyan Shillings (KES).
             </p>
           </div>
 
@@ -256,11 +260,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
         <div className="mt-14 rounded-2xl bg-[#EBF4FB] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="font-display font-bold text-lg text-[#0F172A]">
-              Same-Day Nairobi Dispatch &amp; Countrywide Courier
+              Same-Day {siteSettings.headBranch} Dispatch &amp; Countrywide Courier
             </h3>
             <p className="text-sm text-slate-600 mt-1">
               Pay via M-Pesa Till or Bank Transfer on dispatch. Need bulk pipes
-              or borehole sizing? Call +254 712 345 678.
+              or borehole sizing? Call {siteSettings.contactPhone}.
             </p>
           </div>
           <span className="font-mono text-xs font-semibold text-[#145BE8] uppercase whitespace-nowrap">
