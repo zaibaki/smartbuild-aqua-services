@@ -1,0 +1,37 @@
+name: Supabase Dual Keepalive
+
+on:
+  schedule:
+    # Twice daily external heartbeat (06:00 & 18:00 UTC) so neither project ever hits 7-day inactivity
+    - cron: '0 6,18 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-both-backends:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Smartbuild Aqua (Edge Function + DB + Peer Soma)
+        run: |
+          echo "=== Calling Smartbuild Aqua keepalive ==="
+          curl --fail-with-body -sS -X POST \
+            "https://bxqjvhamrdynavlttfcz.supabase.co/functions/v1/keepalive?source=github-actions" \
+            -H "Content-Type: application/json"
+          echo ""
+          echo "=== Calling Smartbuild Aqua REST API ==="
+          curl --fail-with-body -sS \
+            "https://bxqjvhamrdynavlttfcz.supabase.co/rest/v1/products?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SMARTBUILD_PUBLISHABLE_KEY }}"
+          echo ""
+
+      - name: Ping Soma School (Edge Function + DB + Peer Smartbuild)
+        run: |
+          echo "=== Calling Soma School keepalive ==="
+          curl --fail-with-body -sS -X POST \
+            "https://vdsskamtawzjezwqqfhd.supabase.co/functions/v1/keepalive?source=github-actions" \
+            -H "Content-Type: application/json"
+          echo ""
+          echo "=== Calling Soma School REST API ==="
+          curl --fail-with-body -sS \
+            "https://vdsskamtawzjezwqqfhd.supabase.co/rest/v1/schools?select=revision&limit=1" \
+            -H "apikey: ${{ secrets.SOMA_PUBLISHABLE_KEY }}"
+          echo ""
