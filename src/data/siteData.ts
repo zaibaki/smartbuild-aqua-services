@@ -96,7 +96,7 @@ export const FIELD_VIDEOS: FieldVideoItem[] = [
 
 export const KENYA_STATS = [
   { value: '12+', label: 'Years Drilling in Kenya' },
-  { value: '850+', label: 'Boreholes Completed' },
+  { value: '100+', label: 'Boreholes Completed' },
   { value: '47', label: 'Counties Served' },
   { value: 'WRA', label: 'Licensed & NEMA Compliant' },
 ];
