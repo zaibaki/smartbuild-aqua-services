@@ -231,11 +231,46 @@ export async function signOutAdmin() {
   await supabase.auth.signOut();
 }
 
-export async function sendAdminPasswordReset(email: string) {
-  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-    redirectTo: `${window.location.origin}/admin`,
-  });
-  if (error) throw error;
+export async function sendAdminPasswordReset(
+  email: string
+): Promise<{ provider: string; message: string }> {
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+  const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+  const res = await fetch(
+    `${supabaseUrl}/functions/v1/admin-password-reset`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: supabaseKey,
+      },
+      body: JSON.stringify({
+        email: email.trim(),
+        redirectTo: `${window.location.origin}/admin`,
+      }),
+    }
+  );
+
+  const data = (await res.json()) as {
+    ok?: boolean;
+    provider?: string;
+    message?: string;
+    error?: string;
+  };
+
+  if (!res.ok || !data.ok) {
+    throw new Error(
+      data.error || 'Password reset is restricted to seeded admin accounts.'
+    );
+  }
+
+  return {
+    provider: data.provider || 'supabase_builtin',
+    message:
+      data.message ||
+      'Password reset link sent. Check your admin inbox to continue.',
+  };
 }
 
 export async function updateAdminPassword(newPassword: string) {

@@ -188,10 +188,8 @@ export const AdminView: React.FC<AdminViewProps> = ({
     setAuthSuccess(null);
     setSigningIn(true);
     try {
-      await sendAdminPasswordReset(email);
-      setAuthSuccess(
-        'Password reset link sent. Check your admin inbox to continue.'
-      );
+      const res = await sendAdminPasswordReset(email);
+      setAuthSuccess(res.message);
     } catch (err) {
       setAuthError(
         err instanceof Error ? err.message : 'Could not send reset email.'
