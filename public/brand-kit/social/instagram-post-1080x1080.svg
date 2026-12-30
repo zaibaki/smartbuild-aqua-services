@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" fill="none">
+  <defs>
+    <linearGradient id="ig-bg" x1="0" y1="0" x2="1080" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF4FB"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5F8FD"/>
+    </linearGradient>
+    <linearGradient id="ig-drop" x1="0" y1="0" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B7BFF"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#ig-bg)"/>
+  <path d="M0 840C270 770 540 905 810 840C945 808 1020 822 1080 846V1080H0V840Z" fill="#145BE8"/>
+
+  <!-- Top Header Lockup -->
+  <g transform="translate(88, 86)">
+    <path d="M36 4.5C36 4.5 12 28 12 44.5C12 57.5 22.8 68 36 68C49.2 68 60 57.5 60 44.5C60 28 36 4.5 36 4.5Z" fill="url(#ig-drop)"/>
+    <path d="M36 18.5L40.8 32H31.2L36 18.5Z" fill="#FFFFFF"/>
+    <rect x="34" y="31" width="4" height="9.4" rx="2" fill="#FFFFFF"/>
+    <path d="M21.8 45C26.5 39.8 31.2 39.8 36 45C40.8 50.2 45.5 50.2 50.2 45" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+    <path d="M25.2 53.6C29 50.2 32.4 50.2 36 53.6C39.6 57 43 57 46.8 53.6" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <text x="166" y="135" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="36" letter-spacing="-0.8" fill="#0F172A">Smartbuild <tspan fill="#145BE8">Aqua.</tspan></text>
+  <rect x="752" y="96" width="240" height="52" rx="26" fill="#DCEBFA"/>
+  <text x="872" y="129" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="18" fill="#145BE8">KENYA • KES</text>
+
+  <!-- Main Editorial Headline -->
+  <text x="88" y="290" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="22" letter-spacing="3.5" fill="#145BE8">HYDROGEOLOGY &amp; DRILLING</text>
+  <text x="88" y="382" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="76" letter-spacing="-2.4" fill="#0F172A">Clean Water</text>
+  <text x="88" y="468" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="76" letter-spacing="-2.4" fill="#0F172A">From Survey</text>
+  <text x="88" y="554" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="76" letter-spacing="-2.4" fill="#145BE8">To Tap Flow.</text>
+
+  <!-- 3 Service Pills -->
+  <rect x="88" y="616" width="286" height="148" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="118" y="668" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="18" fill="#145BE8">01</text>
+  <text x="118" y="708" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="24" fill="#0F172A">Site Analysis</text>
+  <text x="118" y="738" font-family="'Inter', -apple-system, sans-serif" font-size="18" fill="#64748B">VES &amp; WRA Permits</text>
+
+  <rect x="397" y="616" width="286" height="148" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="427" y="668" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="18" fill="#145BE8">02</text>
+  <text x="427" y="708" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="24" fill="#0F172A">Drilling 350m</text>
+  <text x="427" y="738" font-family="'Inter', -apple-system, sans-serif" font-size="18" fill="#64748B">Class-D uPVC Casing</text>
+
+  <rect x="706" y="616" width="286" height="148" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="736" y="668" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="18" fill="#145BE8">03</text>
+  <text x="736" y="708" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="24" fill="#0F172A">Plumbing Shop</text>
+  <text x="736" y="738" font-family="'Inter', -apple-system, sans-serif" font-size="18" fill="#64748B">Pumps, HDPE &amp; Valves</text>
+
+  <!-- Cobalt Footer Band -->
+  <text x="88" y="952" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="36" fill="#FFFFFF">Book A Site Survey Today</text>
+  <text x="88" y="1004" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="24" fill="#BAE6FD">NAKURU HEAD BRANCH  •  0723 322 280  •  trizahmbuti@gmail.com</text>
+</svg>

@@ -29,3 +29,11 @@
 - **Display:** `Space Grotesk` (600, 700, `-0.03em` tracking)
 - **Body:** `Inter` (400, 500, 600, `1.65–1.75` line-height)
 - **Technical Specs / Pricing:** `JetBrains Mono` (`tabular-nums` for `KES`, borehole depths, bar ratings, phone)
+
+## 4. Social Media Kit (`public/brand-kit/social/`)
+- `social-avatar-1080.svg` (`1080×1080`) — Instagram, LinkedIn, TikTok, X & WhatsApp Business profile image
+- `linkedin-banner-1584x396.svg` (`1584×396`) — LinkedIn Company cover banner
+- `facebook-cover-1640x924.svg` (`1640×924`) — Facebook & X cover photo
+- `instagram-post-1080x1080.svg` (`1080×1080`) — Square feed post template
+- `instagram-story-1080x1920.svg` (`1080×1920`) — WhatsApp Status, Instagram Story & Reel cover
+

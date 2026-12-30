@@ -120,6 +120,59 @@ const LOGO_ASSETS = [
   },
 ];
 
+const SOCIAL_KIT_ASSETS = [
+  {
+    id: 'sm-avatar',
+    title: 'Profile Picture (Instagram, LinkedIn, TikTok, WhatsApp)',
+    dimensions: '1080 × 1080 px',
+    svgUrl: '/brand-kit/social/social-avatar-1080.svg',
+    fileName: 'smartbuild-social-avatar-1080x1080',
+    aspectClass: 'aspect-square max-h-64',
+    renderW: 1080,
+    renderH: 1080,
+  },
+  {
+    id: 'sm-post',
+    title: 'Square Feed Post Template (3-Service Grid)',
+    dimensions: '1080 × 1080 px',
+    svgUrl: '/brand-kit/social/instagram-post-1080x1080.svg',
+    fileName: 'smartbuild-instagram-post-1080x1080',
+    aspectClass: 'aspect-square max-h-64',
+    renderW: 1080,
+    renderH: 1080,
+  },
+  {
+    id: 'sm-linkedin',
+    title: 'LinkedIn Company Page Cover Banner',
+    dimensions: '1584 × 396 px',
+    svgUrl: '/brand-kit/social/linkedin-banner-1584x396.svg',
+    fileName: 'smartbuild-linkedin-banner-1584x396',
+    aspectClass: 'aspect-[4/1]',
+    renderW: 1584,
+    renderH: 396,
+  },
+  {
+    id: 'sm-facebook',
+    title: 'Facebook / X Cover Photo (100+ Boreholes)',
+    dimensions: '1640 × 924 px',
+    svgUrl: '/brand-kit/social/facebook-cover-1640x924.svg',
+    fileName: 'smartbuild-facebook-cover-1640x924',
+    aspectClass: 'aspect-video',
+    renderW: 1640,
+    renderH: 924,
+  },
+  {
+    id: 'sm-story',
+    title: 'WhatsApp Status / Instagram Story / Reel Cover',
+    dimensions: '1080 × 1920 px',
+    svgUrl: '/brand-kit/social/instagram-story-1080x1920.svg',
+    fileName: 'smartbuild-story-1080x1920',
+    aspectClass: 'aspect-[9/16] max-h-80',
+    renderW: 1080,
+    renderH: 1920,
+  },
+];
+
 async function exportSvgAsPng(
   svgUrl: string,
   fileName: string,
@@ -174,7 +227,13 @@ export const BrandKitView: React.FC<BrandKitViewProps> = ({
     }
   };
 
-  const handlePngDownload = async (asset: (typeof LOGO_ASSETS)[number]) => {
+  const handlePngDownload = async (asset: {
+    id: string;
+    svgUrl: string;
+    fileName: string;
+    renderW: number;
+    renderH: number;
+  }) => {
     setExportingId(asset.id);
     try {
       await exportSvgAsPng(
@@ -630,6 +689,72 @@ export const BrandKitView: React.FC<BrandKitViewProps> = ({
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* 06. Complete Social Media Kit */}
+        <div>
+          <div className="mb-8">
+            <span className="font-mono text-xs font-semibold text-[#145BE8] uppercase tracking-wider">
+              06 / Social Media Kit
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0F172A] mt-1">
+              Ready-to-Post Covers, Avatars, Posts &amp; Stories
+            </h2>
+            <p className="text-sm text-slate-600 mt-1.5">
+              Download vector SVGs or full-resolution PNGs sized cleanly for
+              Instagram, Facebook, LinkedIn, X, and WhatsApp Business.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SOCIAL_KIT_ASSETS.map((asset) => (
+              <div
+                key={asset.id}
+                className={`rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between ${
+                  asset.id === 'sm-linkedin' ? 'md:col-span-2' : ''
+                }`}
+              >
+                <div className="bg-[#F8FAFC] p-6 flex items-center justify-center">
+                  <img
+                    src={asset.svgUrl}
+                    alt={asset.title}
+                    className={`w-auto rounded-xl shadow-xs border border-slate-200/70 object-contain ${asset.aspectClass}`}
+                  />
+                </div>
+
+                <div className="p-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-display font-bold text-base text-[#0F172A]">
+                      {asset.title}
+                    </h3>
+                    <p className="font-mono text-xs text-[#145BE8] mt-0.5">
+                      {asset.dimensions}
+                    </p>
+                  </div>
+
+                  <div className="print:hidden flex items-center gap-2 flex-shrink-0">
+                    <a
+                      href={asset.svgUrl}
+                      download={`${asset.fileName}.svg`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-100 hover:bg-[#0F172A] text-[#0F172A] hover:text-white text-xs font-semibold transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      SVG
+                    </a>
+                    <button
+                      type="button"
+                      disabled={exportingId === asset.id}
+                      onClick={() => handlePngDownload(asset)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#145BE8] hover:bg-[#0F172A] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      {exportingId === asset.id ? '...' : 'PNG'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

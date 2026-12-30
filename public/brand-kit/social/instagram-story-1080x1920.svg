@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <linearGradient id="st-bg" x1="0" y1="0" x2="1080" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8E0F1"/>
+      <stop offset="45%" stop-color="#EBF4FB"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="st-drop" x1="0" y1="0" x2="90" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B7BFF"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#st-bg)"/>
+  <path d="M0 1440C280 1350 560 1530 840 1450C960 1415 1030 1432 1080 1458V1920H0V1440Z" fill="#145BE8"/>
+
+  <!-- Header -->
+  <g transform="translate(96, 136) scale(1.25)">
+    <path d="M36 4.5C36 4.5 12 28 12 44.5C12 57.5 22.8 68 36 68C49.2 68 60 57.5 60 44.5C60 28 36 4.5 36 4.5Z" fill="url(#st-drop)"/>
+    <path d="M36 18.5L40.8 32H31.2L36 18.5Z" fill="#FFFFFF"/>
+    <rect x="34" y="31" width="4" height="9.4" rx="2" fill="#FFFFFF"/>
+    <path d="M21.8 45C26.5 39.8 31.2 39.8 36 45C40.8 50.2 45.5 50.2 50.2 45" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+    <path d="M25.2 53.6C29 50.2 32.4 50.2 36 53.6C39.6 57 43 57 46.8 53.6" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <text x="196" y="196" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="44" letter-spacing="-1" fill="#0F172A">Smartbuild <tspan fill="#145BE8">Aqua.</tspan></text>
+
+  <!-- Main Story Copy -->
+  <text x="96" y="370" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="24" letter-spacing="4" fill="#145BE8">WRA &amp; NEMA COMPLIANT</text>
+  <text x="96" y="476" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="90" letter-spacing="-2.8" fill="#0F172A">Need Clean</text>
+  <text x="96" y="576" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="90" letter-spacing="-2.8" fill="#0F172A">Borehole</text>
+  <text x="96" y="676" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="90" letter-spacing="-2.8" fill="#145BE8">Water?</text>
+
+  <!-- Checklist Cards -->
+  <rect x="96" y="770" width="888" height="156" rx="30" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="2"/>
+  <text x="148" y="836" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="32" fill="#0F172A">01. Hydrogeological Site Analysis</text>
+  <text x="148" y="886" font-family="'Inter', -apple-system, sans-serif" font-size="24" fill="#475569">Accurate VES aquifer mapping &amp; WRA permits in 2–3 days</text>
+
+  <rect x="96" y="956" width="888" height="156" rx="30" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="2"/>
+  <text x="148" y="1022" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="32" fill="#0F172A">02. Deep Borehole Drilling (Up to 350m)</text>
+  <text x="148" y="1072" font-family="'Inter', -apple-system, sans-serif" font-size="24" fill="#475569">Rotary &amp; DTH rigs, Class-D uPVC casing &amp; 24hr yield testing</text>
+
+  <rect x="96" y="1142" width="888" height="156" rx="30" fill="#FFFFFF" stroke="#DCE7F3" stroke-width="2"/>
+  <text x="148" y="1208" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="32" fill="#0F172A">03. Pipelines &amp; KES Plumbing Shop</text>
+  <text x="148" y="1258" font-family="'Inter', -apple-system, sans-serif" font-size="24" fill="#475569">Submersible pumps, PN16 HDPE rolls &amp; brass valve kits</text>
+
+  <!-- CTA inside Cobalt Footer -->
+  <text x="540" y="1604" text-anchor="middle" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="48" fill="#FFFFFF">100+ Boreholes  •  47 Counties</text>
+  <rect x="200" y="1668" width="680" height="96" rx="48" fill="#FFFFFF"/>
+  <text x="540" y="1728" text-anchor="middle" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="34" fill="#145BE8">CALL / WHATSAPP: 0723 322 280</text>
+  <text x="540" y="1828" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="24" fill="#BAE6FD">NAKURU HEAD BRANCH  •  trizahmbuti@gmail.com</text>
+</svg>

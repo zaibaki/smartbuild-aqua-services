@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" fill="none">
+  <defs>
+    <linearGradient id="li-bg" x1="0" y1="0" x2="1584" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8E0F1"/>
+      <stop offset="55%" stop-color="#EBF4FB"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="li-drop" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B7BFF"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1584" height="396" fill="url(#li-bg)"/>
+  <!-- Flowing bottom wave -->
+  <path d="M0 320C320 260 640 365 980 315C1240 278 1420 295 1584 328V396H0V320Z" fill="#145BE8"/>
+  <path d="M0 342C360 288 680 385 1030 335C1280 300 1440 318 1584 345V396H0V342Z" fill="#0E47C2" fill-opacity="0.45"/>
+
+  <!-- Left safe zone kept clear for LinkedIn profile photo; center-right lockup -->
+  <g transform="translate(460, 92)">
+    <path d="M52 7C52 7 18 41 18 64C18 82.8 33.2 97.5 52 97.5C70.8 97.5 86 82.8 86 64C86 41 52 7 52 7Z" fill="url(#li-drop)"/>
+    <path d="M52 27L59 46.5H45L52 27Z" fill="#FFFFFF"/>
+    <rect x="49.2" y="45" width="5.6" height="13.4" rx="2.8" fill="#FFFFFF"/>
+    <path d="M31.6 65C38.2 57.5 44.8 57.5 52 65C59.2 72.5 65.8 72.5 72.4 65" stroke="#7DD3FC" stroke-width="5.8" stroke-linecap="round"/>
+    <path d="M36.5 77C42 72 46.8 72 52 77C57.2 82 62 82 67.5 77" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="4.4" stroke-linecap="round"/>
+  </g>
+
+  <text x="580" y="148" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="56" letter-spacing="-1.6" fill="#0F172A">Smartbuild <tspan fill="#145BE8">Aqua Services.</tspan></text>
+  <text x="584" y="192" font-family="'Inter', -apple-system, sans-serif" font-weight="500" font-size="23" fill="#475569">Site Analysis  •  Borehole Drilling  •  Water Pipelines  •  Plumbing Shop</text>
+
+  <!-- Bottom info pills on cobalt wave -->
+  <text x="340" y="370" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="17" letter-spacing="0.8" fill="#FFFFFF">NAKURU HEAD BRANCH  •  47 COUNTIES  •  WRA COMPLIANT</text>
+  <text x="1518" y="370" text-anchor="end" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="17" fill="#BAE6FD">0723 322 280  •  trizahmbuti@gmail.com</text>
+</svg>

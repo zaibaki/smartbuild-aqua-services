@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 924" fill="none">
+  <defs>
+    <linearGradient id="fb-bg" x1="0" y1="0" x2="1640" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8E0F1"/>
+      <stop offset="55%" stop-color="#EBF4FB"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="fb-drop" x1="0" y1="0" x2="160" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B7BFF"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1640" height="924" fill="url(#fb-bg)"/>
+  <circle cx="1360" cy="240" r="360" fill="#145BE8" fill-opacity="0.06"/>
+  <path d="M0 720C380 620 760 800 1160 720C1380 676 1520 698 1640 735V924H0V720Z" fill="#145BE8"/>
+
+  <!-- Brand Lockup -->
+  <g transform="translate(130, 145) scale(1.35)">
+    <path d="M40 5C40 5 14 31 14 49C14 63.4 25.6 75 40 75C54.4 75 66 63.4 66 49C66 31 40 5 40 5Z" fill="url(#fb-drop)"/>
+    <path d="M40 20.5L45.4 35.5H34.6L40 20.5Z" fill="#FFFFFF"/>
+    <rect x="37.8" y="34.4" width="4.4" height="10.4" rx="2.2" fill="#FFFFFF"/>
+    <path d="M24.2 49.8C29.4 44 34.6 44 40 49.8C45.4 55.6 50.6 55.6 55.8 49.8" stroke="#7DD3FC" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M28 59.2C32.2 55.4 36 55.4 40 59.2C44 63 47.8 63 52 59.2" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <text x="248" y="218" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="42" letter-spacing="-1" fill="#0F172A">Smartbuild <tspan fill="#145BE8">Aqua.</tspan></text>
+
+  <text x="130" y="382" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="78" letter-spacing="-2.4" fill="#0F172A">EXPERT BOREHOLE</text>
+  <text x="130" y="468" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="78" letter-spacing="-2.4" fill="#0F172A">&amp; WATER SERVICES</text>
+  <text x="134" y="544" font-family="'Inter', -apple-system, sans-serif" font-weight="500" font-size="30" fill="#475569">Site Analysis  •  Deep Drilling (350m)  •  HDPE Pipelines  •  Plumbing Shop</text>
+
+  <!-- Right Side Stat Badge -->
+  <rect x="1140" y="215" width="370" height="350" rx="36" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1186" y="295" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="20" letter-spacing="2" fill="#145BE8">KENYA TRACK RECORD</text>
+  <text x="1186" y="382" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="68" fill="#0F172A">100+</text>
+  <text x="1186" y="422" font-family="'Inter', -apple-system, sans-serif" font-weight="500" font-size="22" fill="#475569">Boreholes Completed</text>
+  <line x1="1186" y1="458" x2="1464" y2="458" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="1186" y="505" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="22" fill="#145BE8">47 COUNTIES</text>
+  <text x="1186" y="535" font-family="'Inter', -apple-system, sans-serif" font-weight="500" font-size="18" fill="#64748B">WRA &amp; NEMA Compliant</text>
+
+  <text x="130" y="845" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="24" fill="#FFFFFF">NAKURU HEAD BRANCH  •  0723 322 280</text>
+  <text x="1510" y="845" text-anchor="end" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="24" fill="#BAE6FD">smartbuild-aqua-services.vercel.app</text>
+</svg>
