@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="sba-icon-grad" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B7BFF"/>
+      <stop offset="55%" stop-color="#145BE8"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 9C64 9 23 50.4 23 78.4C23 101.2 41.4 119 64 119C86.6 119 105 101.2 105 78.4C105 50.4 64 9 64 9Z" fill="url(#sba-icon-grad)"/>
+  <path d="M64 33L72.4 57H55.6L64 33Z" fill="#FFFFFF"/>
+  <rect x="60.6" y="55" width="6.8" height="16.4" rx="3.4" fill="#FFFFFF"/>
+  <path d="M39 79.6C47 70.4 55.2 70.4 64 79.6C72.8 88.8 81 88.8 89 79.6" stroke="#7DD3FC" stroke-width="7.2" stroke-linecap="round"/>
+  <path d="M45 94.4C51.6 88.4 57.6 88.4 64 94.4C70.4 100.4 76.4 100.4 83 94.4" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="5.6" stroke-linecap="round"/>
+</svg>

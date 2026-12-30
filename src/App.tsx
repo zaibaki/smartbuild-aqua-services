@@ -8,6 +8,7 @@ import { LongScrollBands } from './components/LongScrollBands';
 import { ShopView } from './components/ShopView';
 import { AdminView } from './components/AdminView';
 import { LegalView } from './components/LegalViews';
+import { BrandKitView } from './components/BrandKitView';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { Footer } from './components/Footer';
 import { QuoteModal, VideoLightbox } from './components/Modals';
@@ -27,6 +28,7 @@ function resolvePageFromUrl(): ActivePage {
   if (path === '/shop' || window.location.hash === '#shop') return 'shop';
   if (path === '/terms' || window.location.hash === '#terms') return 'terms';
   if (path === '/privacy' || window.location.hash === '#privacy') return 'privacy';
+  if (path === '/brand-kit' || window.location.hash === '#brand-kit') return 'brand-kit';
   return 'home';
 }
 
@@ -117,7 +119,7 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (page === 'terms' || page === 'privacy') {
+    if (page === 'terms' || page === 'privacy' || page === 'brand-kit') {
       window.history.pushState(null, '', `/${page}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -196,6 +198,11 @@ export default function App() {
             onBackShop={() => handleNavigate('shop')}
             onCatalogUpdated={() => void syncProducts()}
             onSettingsUpdated={(saved) => setSiteSettings(saved)}
+          />
+        ) : activePage === 'brand-kit' ? (
+          <BrandKitView
+            siteSettings={siteSettings}
+            onBackHome={() => handleNavigate('home', 'home')}
           />
         ) : activePage === 'terms' || activePage === 'privacy' ? (
           <LegalView

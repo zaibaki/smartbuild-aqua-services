@@ -133,6 +133,13 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
+              onClick={() => onNavigate('brand-kit')}
+              className="hover:text-white transition cursor-pointer"
+            >
+              Brand Kit
+            </button>
+            <button
+              type="button"
               onClick={() => onNavigate('terms')}
               className="hover:text-white transition cursor-pointer"
             >

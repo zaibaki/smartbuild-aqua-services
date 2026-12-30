@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" fill="none">
+  <defs>
+    <linearGradient id="sba-p-drop" x1="8" y1="4" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B7BFF"/>
+      <stop offset="55%" stop-color="#145BE8"/>
+      <stop offset="100%" stop-color="#0A3EC2"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6, 8)">
+    <path d="M26 2.5C26 2.5 8.5 20.2 8.5 32.2C8.5 41.9 16.3 49.5 26 49.5C35.7 49.5 43.5 41.9 43.5 32.2C43.5 20.2 26 2.5 26 2.5Z" fill="url(#sba-p-drop)"/>
+    <path d="M26 12.8L29.6 23H22.4L26 12.8Z" fill="#FFFFFF"/>
+    <rect x="24.5" y="22.2" width="3" height="7" rx="1.5" fill="#FFFFFF"/>
+    <path d="M15.4 33C18.8 29.2 22.3 29.2 26 33C29.7 36.8 33.2 36.8 36.6 33" stroke="#7DD3FC" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M18 39.2C20.8 36.6 23.3 36.6 26 39.2C28.7 41.8 31.2 41.8 34 39.2" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="64" y="37" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.7" fill="#0F172A">Smartbuild</text>
+  <text x="192" y="37" font-family="'Space Grotesk', -apple-system, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.7" fill="#145BE8">Aqua.</text>
+  <text x="65" y="53" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="9.2" letter-spacing="2.1" fill="#475569">BOREHOLE &amp; WATER ENGINEERING</text>
+</svg>
